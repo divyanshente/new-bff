@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Better Future Foundation</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: rgb(161, 28, 33);
+            --secondary-color: rgba(192, 57, 34, 1);
+            --accent-color: #000000;
+            --dark-color: #1a1a1a;
+            --light-color: rgb(0, 122, 245);
+            --text-color: #000000;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Merriweather', serif;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            margin: 0;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            margin: 0;
+            color: var(--secondary-color);
+        }
+
+        .nav-link {
+            color: var(--text-color) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            position: relative;
+            background: linear-gradient(135deg, #8f0909 0%, #ffffff 100%);
+            padding-top: 100px;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 1;
+            padding: 80px 0;
+        }
+
+        .hero-content {
+            color: #fff;
+            padding: 40px 0;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent-color);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent-color);
+        }
+
+        .stat-text {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .award-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .award-image img {
+            border-radius: 20px;
+            width: 100%;
+            height: auto;
+        }
+
+        .award-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 30px 20px 20px;
+            color: #fff;
+        }
+
+        .award-date {
+            display: block;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .award-text {
+            display: block;
+            font-weight: 600;
+        }
+
+        /* Section Styling */
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 20px auto;
+        }
+
+        /* About Section */
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        .about-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .about-badge .year {
+            display: block;
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .about-badge .text {
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Mission Cards */
+        .mission-card, .vision-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .mission-card:hover, .vision-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .card-icon i {
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .mission-card h3, .vision-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .mission-card p, .vision-card p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+
+        /* Program Cards */
+        .program-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .program-icon {
+            width: 100%;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .program-icon i {
+            font-size: 3rem;
+        }
+
+        .program-icon.education {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .program-icon.medical {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .program-icon.culture {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .program-icon.social {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .program-card h3 {
+            padding: 20px;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .program-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .program-card p {
+            padding: 0 20px;
+            margin-bottom: 15px;
+        }
+
+        .program-list {
+            list-style: none;
+            padding: 0 20px 20px;
+        }
+
+        .program-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .program-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Impact Section */
+        .counter-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .counter-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .counter-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .counter-icon i {
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .counter {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .counter-box h3 {
+            font-size: 1.2rem;
+            color: var(--text-color);
+        }
+
+        .impact-story {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .story-content {
+            padding: 30px;
+        }
+
+        .story-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .story-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        /* Testimonials */
+        .testimonial-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-item {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .testimonial-item.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .testimonial-content {
+            background: #fff;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-text {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .testimonial-text i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            opacity: 0.2;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0;
+        }
+
+        .testimonial-controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .testimonial-dots {
+            display: inline-flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: #ddd;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--primary-color);
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        /* Gallery */
+        .gallery-filter {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 25px;
+            margin: 5px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            display: flex;
+            align-items: flex-end;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-info {
+            padding: 30px;
+            color: #fff;
+        }
+
+        .gallery-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .gallery-info p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Contact */
+        .contact-info {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .contact-info:hover {
+            transform: translateY(-10px);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .contact-icon i {
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: transform 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        #footer {
+            background: var(--dark-color);
+            color: #fff;
+        }
+
+        .footer-top {
+            padding: 80px 0 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+        }
+
+        .footer-logo h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .footer-logo p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-info p {
+            line-height: 1.8;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .footer-top h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-contact li {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .footer-contact i {
+            color: var(--secondary-color);
+            margin-top: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 30px 0;
+        }
+
+        .copyright {
+            color: rgba(255,255,255,0.7);
+            margin: 0;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        /* Team Section */
+        .team-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-image {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.05);
+        }
+
+        .team-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .team-role {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .team-description {
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .testimonial-content {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="#hero">
+                    <div class="logo-container">
+                        <img src="images/Logo.jpeg" alt="Better Future Foundation Logo" class="logo">
+                        <div class="logo-text">
+                            <h1>Better Future Foundation</h1>
+                            <p>Building Tomorrow Together</p>
+                        </div>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#hero">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#mission">Mission</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#programs">Programs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#impact">Impact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#gallery">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#team">Team</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-container">
+            <div class="hero-overlay"></div>
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 hero-content">
+                        <div class="hero-badge">Registered Non-Profit Organization</div>
+                        <h1>Creating a <span>Better Future</span> For All</h1>
+                        <p>Better Future Foundation is dedicated to uplifting communities through education, public welfare, and sustainable development initiatives since our founding.</p>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <span class="stat-number">3</span>
+                                <span class="stat-text">Core Team Members</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">100+</span>
+                                <span class="stat-text">Families Supported</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">15+</span>
+                                <span class="stat-text">Active Programs</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 hero-image">
+                        <div class="award-image">
+                            <img src="C:\Users\pc\Downloads\New folder\Source Code\Source Code\images\Photo1.jpg.jpeg" class="img-fluid" alt="Community Work">
+                            <div class="award-caption">
+                                <span class="award-date">Building Communities</span>
+                                <span class="award-text">Empowering lives through education and welfare</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Story</span>
+                <h2>About Better Future Foundation</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="about-image">
+                        <img src="C:\Users\pc\Downloads\New folder\Source Code\Source Code\images\Photo2.jpg.jpg" class="img-fluid" alt="Education and Community">
+                        <div class="about">
+                            <span class="year"></span>
+                            <span class="text"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <p><strong>Better Future Foundation</strong> is a non-profit organization dedicated to uplifting communities through education, public welfare, and sustainable development initiatives.</p>
+                        <p>Founded with a vision to create equal opportunities for all, we work tirelessly to support vulnerable groups, empower children through quality education, and address social challenges that impact everyday lives.</p>
+                        <p>With a team of passionate volunteers and partners, we strive to bring meaningful change that creates a brighter, more inclusive future for our society.</p>
+                        <p>We believe in a holistic approach to community development, where education is complemented by healthcare, skill development, and social welfare programs to create lasting positive change.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section id="mission" class="section-padding bg-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Purpose</span>
+                <h2>Mission & Vision</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="mission-card">
+                        <div class="card-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>To improve the quality of life for underserved communities by providing access to education, essential resources, and development programs that promote dignity, equality, and long-term social progress.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="vision-card">
+                        <div class="card-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>A world where every individual—regardless of background—has the opportunity to learn, grow, and thrive. We envision empowered communities working together toward a better, more sustainable future.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">What We Do</span>
+                <h2>Our Programs</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="program-card">
+                        <div class="program-icon education">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>Education Support</h3>
+                        <img src="images/Photo5.jpeg" class="program-img" alt="Education Program">
+                        <p>Providing quality education and learning opportunities to underprivileged children through innovative programs.</p>
+                        <ul class="program-list">
+                            <li>Scholarships for underprivileged students</li>
+                            <li>Free tuition classes and workshops</li>
+                            <li>Books and school supplies donation</li>
+                            <li>Digital learning tools</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="program-card">
+                        <div class="program-icon medical">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Public Welfare</h3>
+                        <img src="images/Photo4.jpeg" class="program-img" alt="Public Welfare">
+                        <p>Ensuring access to healthcare and essential services for low-income families.</p>
+                        <ul class="program-list">
+                            <li>Health camps and medical assistance</li>
+                            <li>Food and hygiene kit distribution</li>
+                            <li>Clean water and sanitation drives</li>
+                            <li>Women empowerment programs</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="program-card">
+                        <div class="program-icon social">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>Community Development</h3>
+                        <img src="images/Photo3.jpeg" class="program-img" alt="Community Development">
+                        <p>Building sustainable communities through development and skill programs.</p>
+                        <ul class="program-list">
+                            <li>Environmental campaigns</li>
+                            <li>Employment skill workshops</li>
+                            <li>Support for senior citizens</li>
+                            <li>Differently-abled assistance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="section-padding bg-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Achievements</span>
+                <h2>Our Impact</h2>
+            </div>
+            <div class="impact-counter">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="counter-box">
+                            <div class="counter-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="counter" data-count="150">0</div>
+                            <h3>Students Supported</h3>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="counter-box">
+                            <div class="counter-icon">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                            <div class="counter" data-count="500">0</div>
+                            <h3>Health Beneficiaries</h3>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="counter-box">
+                            <div class="counter-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="counter" data-count="100">0</div>
+                            <h3>Families Assisted</h3>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="counter-box">
+                            <div class="counter-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="counter" data-count="50">0</div>
+                            <h3>Active Volunteers</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-6 mb-4">
+                    <div class="impact-story">
+                        <div class="story-image">
+                            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&h=400&fit=crop" alt="Education Impact" class="img-fluid">
+                        </div>
+                        <div class="story-content">
+                            <h3>Education For All</h3>
+                            <p>Our education initiatives provide scholarships, free tuition, and learning materials to underprivileged students, helping them achieve their dreams and build better futures.</p>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <span class="progress-text">75% towards annual goal</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="impact-story">
+                        <div class="story-image">
+                            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&h=400&fit=crop" alt="Community Impact" class="img-fluid">
+                        </div>
+                        <div class="story-content">
+                            <h3>Community Welfare</h3>
+                            <p>Through our welfare programs, we provide healthcare access, food support, and skill development opportunities to vulnerable communities, creating lasting positive change.</p>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 68%;" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <span class="progress-text">68% towards annual goal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Success Stories</span>
+                <h2>Voices of Change</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-item active">
+                    <div class="testimonial-content">
+                        <div class="testimonial-text">
+                            <i class="fas fa-quote-left"></i>
+                            <p>Better Future Foundation is doing incredible work for community development. Their dedication to education, public welfare, and helping underprivileged families is truly inspiring. The impact they create is visible, and their compassion shows in every project they undertake. Proud to support such a genuine and hardworking organization.</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <img src="images/Divyansh.jpeg" alt="Divyansh Sharma">
+                            <div class="author-info">
+                                <h4>Divyansh Sharma</h4>
+                                <p>Our Volunteer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <div class="testimonial-text">
+                            <i class="fas fa-quote-left"></i>
+                            <p>The vocational training program changed my life completely. I learned tailoring skills and now run my own small business. I can support my family and have gained confidence and independence. Thank you Better Future Foundation!</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop" alt="Women Empowerment Beneficiary">
+                            <div class="author-info">
+                                <h4>Fatima Shaikh</h4>
+                                <p>Skill Development Program Beneficiary</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <div class="testimonial-text">
+                            <i class="fas fa-quote-left"></i>
+                            <p>When my father fell ill, we had no means to afford treatment. Better Future Foundation provided medical assistance and emotional support during our toughest time. Their compassion and dedication truly make a difference.</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop" alt="Healthcare Beneficiary">
+                            <div class="author-info">
+                                <h4>Ramesh Patel</h4>
+                                <p>Healthcare Program Beneficiary</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-controls">
+                <div class="testimonial-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding bg-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Activities</span>
+                <h2>Photo Gallery</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="gallery-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="education">Education</button>
+                <button class="filter-btn" data-filter="welfare">Welfare</button>
+                <button class="filter-btn" data-filter="community">Community</button>
+            </div>
+            <div class="gallery-container">
+                <div class="gallery-item education">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&h=400&fit=crop" alt="Education Program">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Education Support</h4>
+                            <p>Students receiving educational materials</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item welfare">
+                    <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=600&h=400&fit=crop" alt="Health Camp">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Health Camp</h4>
+                            <p>Free medical check-up for community</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item community">
+                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&h=400&fit=crop" alt="Community Development">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Community Work</h4>
+                            <p>Environmental awareness campaign</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item education">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop" alt="Learning Center">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Learning Center</h4>
+                            <p>After-school tutoring program</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item welfare">
+                    <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&h=400&fit=crop" alt="Food Distribution">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Food Distribution</h4>
+                            <p>Emergency relief support</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item community">
+                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&h=400&fit=crop" alt="Skill Training">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Skill Training</h4>
+                            <p>Vocational training for women</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section-padding bg-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Meet Our Team</span>
+                <h2>Core Members</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="images/founder.jpg.png" alt="Founder">
+                        </div>
+                        <div class="team-info">
+                            <h3>Faiyyaz Ahmed Shaikh</h3>
+                            <p class="team-role">Founder</p>
+                            <p class="team-description">Leading the vision and mission of Better Future Foundation with dedication and commitment to social welfare.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="images/trustee1.jpg.jpeg" alt="Trustee 1">
+                        </div>
+                        <div class="team-info">
+                            <h3>Mohsin Mohd Rafik Shaikh</h3>
+                            <p class="team-role">Trustee</p>
+                            <p class="team-description">Guiding strategic initiatives and ensuring the foundation's programs create lasting community impact.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="images/trustee2.jpg.jpeg" alt="Trustee 2">
+                        </div>
+                        <div class="team-info">
+                            <h3>Manzoor Abdul Rashid Shaikh</h3>
+                            <p class="team-role">Trustee</p>
+                            <p class="team-description">Overseeing operations and community outreach programs to maximize our positive social impact.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Donation Section -->
+    <section id="donation" class="section-padding" style="background: linear-gradient(135deg, #800020 0%, #C03546 100%); position: relative;">
+        <div class="hero-overlay"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-header">
+                <span class="section-subtitle" style="color: rgba(255,255,255,0.9);">Support Our Cause</span>
+                <h2 style="color: #fff;">Make a Donation</h2>
+                <div class="section-divider"></div>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; max-width: 700px; margin: 0 auto;">
+                    Your contribution helps us continue our mission of education, healthcare, and community development. Every donation makes a difference in someone's life.
+                </p>
+            </div>
+            <div class="row justify-content-center mt-5">
+                <div class="col-lg-8">
+                    <div class="payment-card" style="background: #fff; border-radius: 30px; padding: 50px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 text-center mb-4 mb-md-0">
+                                <h3 style="color: var(--primary-color); margin-bottom: 20px; font-size: 1.8rem;">Scan to Donate</h3>
+                                <div class="qr-container" style="background: #f8f9fa; padding: 30px; border-radius: 20px; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                                    <img src="C:\Users\pc\Downloads\New folder\Source Code\Source Code\images\imagespayment-qr.jpg.jpeg" alt="Payment QR Code" style="width: 250px; height: 250px; border-radius: 15px; border: 5px solid var(--primary-color);">
+                                </div>
+                                <p style="margin-top: 20px; color: var(--text-color); font-size: 0.95rem;">Scan using any UPI app</p>
+                            </div>
+                            <div class="col-md-6" style="max-height: 500px; overflow-y: auto; padding-right: 15px;">
+                                <h3 style="color: var(--primary-color); margin-bottom: 25px; font-size: 1.8rem;">Payment Details</h3>
+                                
+                                <!-- UPI Payment Section -->
+                                <div style="border-bottom: 2px solid #e0e0e0; padding-bottom: 20px; margin-bottom: 20px;">
+                                    <h4 style="color: var(--secondary-color); margin-bottom: 15px; font-size: 1.2rem;">
+                                        <i class="fas fa-mobile-alt"></i> UPI Payment
+                                    </h4>
+                                    <div class="payment-info">
+                                        <div class="info-item" style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                            <p style="margin: 0; color: #666; font-size: 0.9rem;">UPI ID</p>
+                                            <h5 style="margin: 5px 0 0 0; color: var(--primary-color); font-size: 1rem;">9594297365@okbizaxis</h5>
+                                        </div>
+                                        <div class="info-item" style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                            <p style="margin: 0; color: #666; font-size: 0.9rem;">Phone Number</p>
+                                            <h5 style="margin: 5px 0 0 0; color: var(--primary-color); font-size: 1rem;">+91-9594297365</h5>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bank Transfer Section -->
+                                <div>
+                                    <h4 style="color: var(--secondary-color); margin-bottom: 15px; font-size: 1.2rem;">
+                                        <i class="fas fa-university"></i> Bank Transfer
+                                    </h4>
+                                    <div class="payment-info">
+                                        <div class="info-item" style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                            <p style="margin: 0; color: #666; font-size: 0.9rem;">Account Name</p>
+                                            <h5 style="margin: 5px 0 0 0; color: var(--primary-color); font-size: 1rem;">Better Future Foundation</h5>
+                                        </div>
+                                        <div class="info-item" style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                            <p style="margin: 0; color: #666; font-size: 0.9rem;">Account Number</p>
+                                            <h5 style="margin: 5px 0 0 0; color: var(--primary-color); font-size: 1rem;">924020050663351</h5>
+                                        </div>
+                                        <div class="info-item" style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                            <p style="margin: 0; color: #666; font-size: 0.9rem;">IFSC Code</p>
+                                            <h5 style="margin: 5px 0 0 0; color: var(--primary-color); font-size: 1rem;">UTIB0001347</h5>
+                                        </div>
+                                        <div class="info-item" style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                            <p style="margin: 0; color: #666; font-size: 0.9rem;">Bank Name</p>
+                                            <h5 style="margin: 5px 0 0 0; color: var(--primary-color); font-size: 1rem;">AXIS BANK</h5>
+                                        </div>
+                                        <div class="info-item" style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                            <p style="margin: 0; color: #666; font-size: 0.9rem;">Branch</p>
+                                            <h5 style="margin: 5px 0 0 0; color: var(--primary-color); font-size: 1rem;">Sundernagar, Malad West, Mumbai </h5>
+                                        </div>
+                                        <div class="info-item" style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                            <p style="margin: 0; color: #666; font-size: 0.9rem;">Account Type</p>
+                                            <h5 style="margin: 5px 0 0 0; color: var(--primary-color); font-size: 1rem;">Current Account</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                <div class="donation-amounts" style="margin-top: 30px;">
+                                    <p style="color: var(--text-color); font-weight: 600; margin-bottom: 15px;">Suggested Amounts:</p>
+                                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                        <button style="background: var(--primary-color); color: #fff; border: none; padding: 10px 20px; border-radius: 25px; font-weight: 600; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">₹500</button>
+                                        <button style="background: var(--primary-color); color: #fff; border: none; padding: 10px 20px; border-radius: 25px; font-weight: 600; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">₹1000</button>
+                                        <button style="background: var(--primary-color); color: #fff; border: none; padding: 10px 20px; border-radius: 25px; font-weight: 600; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">₹2000</button>
+                                        <button style="background: var(--primary-color); color: #fff; border: none; padding: 10px 20px; border-radius: 25px; font-weight: 600; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">₹5000</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-5">
+                            <div class="col-12">
+                                <div style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); padding: 25px; border-radius: 15px; text-align: center;">
+                                    <i class="fas fa-heart" style="font-size: 2rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                                    <p style="margin: 0; color: var(--text-color); font-size: 1.05rem; line-height: 1.6;">
+                                        <strong>Thank you for your generosity!</strong><br>
+                                        Your donation is tax-deductible under Section 80G. Receipt will be sent to your Mobile Number.
+                                        After Donation send Screenshot on this number 9594297365 
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-4 mb-3">
+                    <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 20px; text-align: center; backdrop-filter: blur(10px);">
+                        <i class="fas fa-shield-alt" style="font-size: 3rem; color: #fff; margin-bottom: 15px;"></i>
+                        <h4 style="color: #fff; margin-bottom: 10px;">100% Secure</h4>
+                        <p style="color: rgba(255,255,255,0.9); margin: 0;">Your payment is completely secure and encrypted</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 20px; text-align: center; backdrop-filter: blur(10px);">
+                        <i class="fas fa-file-invoice" style="font-size: 3rem; color: #fff; margin-bottom: 15px;"></i>
+                        <h4 style="color: #fff; margin-bottom: 10px;">Tax Benefits</h4>
+                        <p style="color: rgba(255,255,255,0.9); margin: 0;">Get 80G tax exemption on your donations</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 20px; text-align: center; backdrop-filter: blur(10px);">
+                        <i class="fas fa-hands-helping" style="font-size: 3rem; color: #fff; margin-bottom: 15px;"></i>
+                        <h4 style="color: #fff; margin-bottom: 10px;">Direct Impact</h4>
+                        <p style="color: rgba(255,255,255,0.9); margin: 0;">100% of your donation goes to our programs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Volunteer Section -->
+    <section id="volunteer" class="section-padding bg-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Join Our Mission</span>
+                <h2>Become a Volunteer</h2>
+                <div class="section-divider"></div>
+                <p style="color: var(--text-color); font-size: 1.1rem; max-width: 700px; margin: 0 auto;">
+                    Be a part of our journey to create positive change. Your time, skills, and passion can make a real difference in the lives of those we serve.
+                </p>
+            </div>
+            
+            <div class="row mt-5">
+                <!-- Why Volunteer Section -->
+                <div class="col-lg-4 mb-4">
+                    <div style="background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 100%;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;">
+                            <i class="fas fa-heart" style="font-size: 2rem; color: #fff;"></i>
+                        </div>
+                        <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 20px; font-size: 1.5rem;">Why Volunteer?</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 10px 0; padding-left: 30px; position: relative; color: var(--text-color);">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; color: var(--primary-color);"></i>
+                                Make a real impact in your community
+                            </li>
+                            <li style="padding: 10px 0; padding-left: 30px; position: relative; color: var(--text-color);">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; color: var(--primary-color);"></i>
+                                Develop new skills and gain experience
+                            </li>
+                            <li style="padding: 10px 0; padding-left: 30px; position: relative; color: var(--text-color);">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; color: var(--primary-color);"></i>
+                                Meet like-minded passionate people
+                            </li>
+                            <li style="padding: 10px 0; padding-left: 30px; position: relative; color: var(--text-color);">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; color: var(--primary-color);"></i>
+                                Be part of meaningful projects
+                            </li>
+                            <li style="padding: 10px 0; padding-left: 30px; position: relative; color: var(--text-color);">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; color: var(--primary-color);"></i>
+                                Receive recognition and certificates
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Volunteer Opportunities -->
+                <div class="col-lg-4 mb-4">
+                    <div style="background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 100%;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;">
+                            <i class="fas fa-hands-helping" style="font-size: 2rem; color: #fff;"></i>
+                        </div>
+                        <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 20px; font-size: 1.5rem;">Opportunities</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 10px 0; padding-left: 30px; position: relative; color: var(--text-color);">
+                                <i class="fas fa-book" style="position: absolute; left: 0; color: var(--secondary-color);"></i>
+                                Education & Teaching Support
+                            </li>
+                            <li style="padding: 10px 0; padding-left: 30px; position: relative; color: var(--text-color);">
+                                <i class="fas fa-heartbeat" style="position: absolute; left: 0; color: var(--secondary-color);"></i>
+                                Healthcare & Medical Camps
+                            </li>
+                            <li style="padding: 10px 0; padding-left: 30px; position: relative; color: var(--text-color);">
+                                <i class="fas fa-bullhorn" style="position: absolute; left: 0; color: var(--secondary-color);"></i>
+                                Event Management & Outreach
+                            </li>
+                            <li style="padding: 10px 0; padding-left: 30px; position: relative; color: var(--text-color);">
+                                <i class="fas fa-camera" style="position: absolute; left: 0; color: var(--secondary-color);"></i>
+                                Social Media & Documentation
+                            </li>
+                            <li style="padding: 10px 0; padding-left: 30px; position: relative; color: var(--text-color);">
+                                <i class="fas fa-chart-line" style="position: absolute; left: 0; color: var(--secondary-color);"></i>
+                                Fundraising & Partnerships
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="col-lg-4 mb-4">
+                    <div style="background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 100%;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;">
+                            <i class="fas fa-users" style="font-size: 2rem; color: #fff;"></i>
+                        </div>
+                        <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 30px; font-size: 1.5rem;">Our Community</h3>
+                        <div style="text-align: center;">
+                            <div style="margin-bottom: 25px;">
+                                <h2 style="color: var(--accent-color); font-size: 3rem; margin: 0; font-weight: 900;">50+</h2>
+                                <p style="color: var(--text-color); margin: 5px 0 0 0;">Active Volunteers</p>
+                            </div>
+                            <div style="margin-bottom: 25px;">
+                                <h2 style="color: var(--accent-color); font-size: 3rem; margin: 0; font-weight: 900;">100+</h2>
+                                <p style="color: var(--text-color); margin: 5px 0 0 0;">Hours Contributed</p>
+                            </div>
+                            <div>
+                                <h2 style="color: var(--accent-color); font-size: 3rem; margin: 0; font-weight: 900;">15+</h2>
+                                <p style="color: var(--text-color); margin: 5px 0 0 0;">Ongoing Projects</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Volunteer Form -->
+            <div class="row mt-5">
+                <div class="col-lg-12">
+                    <div style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); padding: 60px 40px; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); text-align: center;">
+                        <div style="margin-bottom: 30px;">
+                            <i class="fas fa-file-alt" style="font-size: 4rem; color: #fff; margin-bottom: 20px;"></i>
+                            <h2 style="color: #fff; margin-bottom: 15px; font-size: 2.5rem;">Ready to Make a Difference?</h2>
+                            <p style="color: rgba(255,255,255,0.9); font-size: 1.2rem; max-width: 700px; margin: 0 auto;">
+                                Fill out our volunteer registration form and join our team of changemakers. We'll get in touch with you soon!
+                            </p>
+                        </div>
+                        
+                        <div style="margin-top: 40px;">
+                            <a href="https://forms.gle/YOUR_GOOGLE_FORM_ID" target="_blank" style="display: inline-block; background: #fff; color: var(--primary-color); padding: 18px 50px; border-radius: 50px; font-size: 1.2rem; font-weight: 700; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 40px rgba(0,0,0,0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.2)';">
+                                <i class="fas fa-edit"></i> Fill Volunteer Registration Form
+                            </a>
+                        </div>
+
+                        <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.3);">
+                            <p style="color: rgba(255,255,255,0.9); font-size: 0.95rem; margin: 0;">
+                                <i class="fas fa-clock"></i> Form takes approximately 3-5 minutes to complete
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Process Steps -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 style="text-align: center; color: var(--primary-color); margin-bottom: 40px; font-size: 2rem;">How It Works</h3>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div style="text-align: center; padding: 30px;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; position: relative;">
+                            <span style="font-size: 2rem; color: #fff; font-weight: 900;">1</span>
+                            <div style="position: absolute; top: 50%; right: -50%; width: 100%; height: 3px; background: linear-gradient(to right, #764ba2, #f093fb); z-index: -1;"></div>
+                        </div>
+                        <h4 style="color: var(--primary-color); margin-bottom: 10px;">Fill the Form</h4>
+                        <p style="color: var(--text-color); font-size: 0.95rem;">Complete our simple registration form with your details</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div style="text-align: center; padding: 30px;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; position: relative;">
+                            <span style="font-size: 2rem; color: #fff; font-weight: 900;">2</span>
+                            <div style="position: absolute; top: 50%; right: -50%; width: 100%; height: 3px; background: linear-gradient(to right, #f5576c, #4facfe); z-index: -1;"></div>
+                        </div>
+                        <h4 style="color: var(--primary-color); margin-bottom: 10px;">Get Verified</h4>
+                        <p style="color: var(--text-color); font-size: 0.95rem;">We'll review your application and contact you</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div style="text-align: center; padding: 30px;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; position: relative;">
+                            <span style="font-size: 2rem; color: #fff; font-weight: 900;">3</span>
+                            <div style="position: absolute; top: 50%; right: -50%; width: 100%; height: 3px; background: linear-gradient(to right, #00f2fe, #43e97b); z-index: -1;"></div>
+                        </div>
+                        <h4 style="color: var(--primary-color); margin-bottom: 10px;">Orientation</h4>
+                        <p style="color: var(--text-color); font-size: 0.95rem;">Attend a brief orientation session about our work</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div style="text-align: center; padding: 30px;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                            <span style="font-size: 2rem; color: #fff; font-weight: 900;">4</span>
+                        </div>
+                        <h4 style="color: var(--primary-color); margin-bottom: 10px;">Start Volunteering</h4>
+                        <p style="color: var(--text-color); font-size: 0.95rem;">Begin your journey of creating positive impact</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Get In Touch</span>
+                <h2>Contact Information</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="contact-info">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Our Location</h3>
+                        <p>C4 Malwani, Swayambhu CHS PL 01, RSC 07, Malwani Clouster, MHADA Malad West, Mumbai</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="contact-info">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3>Phone Number</h3>
+                        <p>+91-9594297365</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="contact-info">
+                        <div class="contact-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <h3>Registration</h3>
+                        <p>Regd No: E-0038916(GBR)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="contact-info" style="background: transparent; box-shadow: none;">
+                        <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 30px; font-size: 1.8rem;">Leadership Team</h3>
+                        <div class="row">
+                            <div class="col-md-4 text-center mb-3">
+                                <div style="margin-bottom: 15px;">
+                                    <img src="images/founder.jpg.png" alt="Faiyyaz Ahmed Shaikh" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color); box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                                </div>
+                                <h5 style="color: var(--primary-color); margin-bottom: 5px;">Faiyyaz Ahmed Shaikh</h5>
+                                <p style="color: var(--accent-color); font-weight: 600; margin: 0;">Founder</p>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <div style="margin-bottom: 15px;">
+                                    <img src="images/trustee1.jpg.jpeg" alt="Mohsin Mohd Rafik Shaikh" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color); box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                                </div>
+                                <h5 style="color: var(--primary-color); margin-bottom: 5px;">Mohsin Mohd Rafik Shaikh</h5>
+                                <p style="color: var(--accent-color); font-weight: 600; margin: 0;">Trustee</p>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <div style="margin-bottom: 15px;">
+                                    <img src="images/trustee2.jpg.jpeg" alt="Manzoor Abdul Rashid Shaikh" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color); box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                                </div>
+                                <h5 style="color: var(--primary-color); margin-bottom: 5px;">Manzoor Abdul Rashid Shaikh</h5>
+                                <p style="color: var(--accent-color); font-weight: 600; margin: 0;">Trustee</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 mb-4 mb-lg-0">
+                        <div class="footer-info">
+                            <div class="footer-logo">
+                                <img src="images/Logo.jpeg" alt="Better Future Foundation Logo">
+                                <div>
+                                    <h3>Better Future Foundation</h3>
+                                    <p>Building Tomorrow Together</p>
+                                </div>
+                            </div>
+                            <p>Dedicated to creating opportunities through education, public welfare, and community development initiatives.</p>
+                            <p class="mt-3">Regd No: E-0038916(GBR)</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="#hero">Home</a></li>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#mission">Mission & Vision</a></li>
+                            <li><a href="#programs">Programs</a></li>
+                            <li><a href="#impact">Impact</a></li>
+                            <li><a href="#gallery">Gallery</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                        <h3>Our Programs</h3>
+                        <ul class="footer-links">
+                            <li><a href="#programs">Education Support</a></li>
+                            <li><a href="#programs">Public Welfare</a></li>
+                            <li><a href="#programs">Community Development</a></li>
+                            <li><a href="#programs">Skill Training</a></li>
+                            <li><a href="#programs">Healthcare Access</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h3>Contact Info</h3>
+                        <ul class="footer-contact">
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>C4 Malwani, Swayambhu CHS, Malwani Clouster, MHADA Malad West, Mumbai</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone-alt"></i>
+                                <span>+91-9594297365/8169509697</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-id-card"></i>
+                                <span>Regd No: E-0038916(GBR)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <p class="copyright">© 2024 All rights reserved By Divyansh Enterprises.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            document.getElementById('preloader').style.display = 'none';
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Counter animation
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + '+';
+            }, 20);
+        }
+
+        // Intersection Observer for counters
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-count'));
+                    animateCounter(counter, target);
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // Testimonial slider
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial-item');
+        const dots = document.querySelectorAll('.dot');
+
+        function showTestimonial(index) {
+            testimonials.forEach(t => t.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            
+            testimonials[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentTestimonial = index;
+                showTestimonial(currentTestimonial);
+            });
+        });
+
+        // Auto slide testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+
+        // Gallery filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.classList.contains(filter)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Back to top button
+        const backToTop = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
